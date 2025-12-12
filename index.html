@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="clock-svgrepo-com.svg">
+</head>
+
+<body class="light-mode">
+    <div class="main-container">
+        <div class="box analog-box">
+            <h2 class="box-title">⏰ Analog Clock</h2>
+            <div class="analog-clock">
+                <div class="clock-marks"></div>
+                <div class="clock-numbers"></div>
+                <div class="hand hour-hand"></div>
+                <div class="hand minute-hand"></div>
+                <div class="hand second-hand"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+
+        <div class="box digital-box">
+            <h2 class="box-title">🕐 Digital Clock</h2>
+            <div class="digital-clock">00:00:00 AM</div>
+            <div class="digital-date">Monday, January 1, 2024</div>
+        </div>
+
+        <div class="box controls-box">
+            <h2 class="box-title">⚙️ Settings</h2>
+
+            <div class="control-group">
+                <label for="timezone">🌍 Timezone</label>
+                <select id="timezone">
+                    <option value="UTC">UTC (Coordinated Universal Time)</option>
+                    <option value="America/New_York">New York (EST/EDT)</option>
+                    <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+                    <option value="America/Chicago">Chicago (CST/CDT)</option>
+                    <option value="America/Denver">Denver (MST/MDT)</option>
+                    <option value="Europe/London">London (GMT/BST)</option>
+                    <option value="Europe/Paris">Paris (CET/CEST)</option>
+                    <option value="Europe/Berlin">Berlin (CET/CEST)</option>
+                    <option value="Europe/Moscow">Moscow (MSK)</option>
+                    <option value="Asia/Dubai">Dubai (GST)</option>
+                    <option value="Asia/Kolkata">India (IST)</option>
+                    <option value="Asia/Shanghai">Shanghai (CST)</option>
+                    <option value="Asia/Tokyo">Tokyo (JST)</option>
+                    <option value="Asia/Singapore">Singapore (SGT)</option>
+                    <option value="Australia/Sydney">Sydney (AEDT/AEST)</option>
+                    <option value="Pacific/Auckland">Auckland (NZDT/NZST)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>🎨 Theme</label>
+                <div class="theme-buttons">
+                    <button class="theme-btn light active" onclick="changeTheme('light')">Light</button>
+                    <button class="theme-btn dark" onclick="changeTheme('dark')">Dark</button>
+                    <button class="theme-btn rose" onclick="changeTheme('rose')">Rose</button>
+                    <button class="theme-btn mint" onclick="changeTheme('mint')">Mint</button>
+                    <button class="theme-btn peach" onclick="changeTheme('peach')">Peach</button>
+                    <button class="theme-btn ocean" onclick="changeTheme('ocean')">Ocean</button>
+                    <button class="theme-btn sunset" onclick="changeTheme('sunset')">Sunset</button>
+                    <button class="theme-btn purple" onclick="changeTheme('purple')">Purple</button>
+                    <button class="theme-btn forest" onclick="changeTheme('forest')">Forest</button>
+                    <button class="theme-btn lavender" onclick="changeTheme('lavender')">Lavender</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

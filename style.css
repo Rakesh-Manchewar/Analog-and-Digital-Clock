@@ -1,0 +1,772 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-color 0.3s ease;
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 100%, #24243e 100%);
+}
+
+body.rose-mode {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+body.mint-mode {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+body.peach-mode {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+body.ocean-mode {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+body.sunset-mode {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+}
+
+body.purple-mode {
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+}
+
+body.forest-mode {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+body.lavender-mode {
+    background: linear-gradient(135deg, #c084fc 0%, #e0c3fc 100%);
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .box {
+    background: rgba(30, 30, 45, 0.95);
+    color: #ffffff;
+}
+
+body.rose-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(240, 147, 251, 0.3);
+}
+
+body.mint-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(79, 172, 254, 0.3);
+}
+
+body.peach-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(250, 112, 154, 0.3);
+}
+
+body.ocean-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(168, 237, 234, 0.3);
+}
+
+body.sunset-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+}
+
+body.purple-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(168, 85, 247, 0.3);
+}
+
+body.forest-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(16, 185, 129, 0.3);
+}
+
+body.lavender-mode .box {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(192, 132, 252, 0.3);
+}
+
+.analog-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+}
+
+.box-title {
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+body.dark-mode .box-title {
+    color: #fff;
+}
+
+body.rose-mode .box-title {
+    color: #f5576c;
+}
+
+body.mint-mode .box-title {
+    color: #00a8cc;
+}
+
+body.peach-mode .box-title {
+    color: #fa709a;
+}
+
+body.ocean-mode .box-title {
+    color: #20b2aa;
+}
+
+body.sunset-mode .box-title {
+    color: #ff6b6b;
+}
+
+body.purple-mode .box-title {
+    color: #a855f7;
+}
+
+body.forest-mode .box-title {
+    color: #10b981;
+}
+
+body.lavender-mode .box-title {
+    color: #c084fc;
+}
+
+.analog-clock {
+    width: 250px;
+    height: 250px;
+    border: 10px solid #333;
+    border-radius: 50%;
+    position: relative;
+    background: radial-gradient(circle, #ffffff 0%, #f8f9fa 100%);
+    box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.1),
+        0 10px 40px rgba(0, 0, 0, 0.25);
+    animation: clockPulse 2s ease-in-out infinite;
+}
+
+@keyframes clockPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+body.dark-mode .analog-clock {
+    background: radial-gradient(circle, #2a2a3e 0%, #1e1e2e 100%);
+    border-color: #4a4a6a;
+    box-shadow:
+        inset 0 0 30px rgba(255, 255, 255, 0.1),
+        0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.rose-mode .analog-clock {
+    background: radial-gradient(circle, #fff0f6 0%, #ffe4f0 100%);
+    border-color: #f5576c;
+}
+
+body.mint-mode .analog-clock {
+    background: radial-gradient(circle, #e0f7ff 0%, #d0f4ff 100%);
+    border-color: #00a8cc;
+}
+
+body.peach-mode .analog-clock {
+    background: radial-gradient(circle, #fff4e6 0%, #ffe8d6 100%);
+    border-color: #fa709a;
+}
+
+body.ocean-mode .analog-clock {
+    background: radial-gradient(circle, #e0faf8 0%, #d0f5f3 100%);
+    border-color: #20b2aa;
+}
+
+body.sunset-mode .analog-clock {
+    background: radial-gradient(circle, #fff5f5 0%, #fee2e2 100%);
+    border-color: #ff6b6b;
+}
+
+body.purple-mode .analog-clock {
+    background: radial-gradient(circle, #faf5ff 0%, #f3e8ff 100%);
+    border-color: #a855f7;
+}
+
+body.forest-mode .analog-clock {
+    background: radial-gradient(circle, #ecfdf5 0%, #d1fae5 100%);
+    border-color: #10b981;
+}
+
+body.lavender-mode .analog-clock {
+    background: radial-gradient(circle, #faf5ff 0%, #f3e8ff 100%);
+    border-color: #c084fc;
+}
+
+.clock-center {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #333;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    animation: centerGlow 2s ease-in-out infinite;
+}
+
+@keyframes centerGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+}
+
+body.dark-mode .clock-center {
+    background: #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+body.rose-mode .clock-center {
+    background: #f5576c;
+}
+
+body.mint-mode .clock-center {
+    background: #00a8cc;
+}
+
+body.peach-mode .clock-center {
+    background: #fa709a;
+}
+
+body.ocean-mode .clock-center {
+    background: #20b2aa;
+}
+
+body.sunset-mode .clock-center {
+    background: #ff6b6b;
+}
+
+body.purple-mode .clock-center {
+    background: #a855f7;
+}
+
+body.forest-mode .clock-center {
+    background: #10b981;
+}
+
+body.lavender-mode .clock-center {
+    background: #c084fc;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    background: #333;
+    border-radius: 10px;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+body.dark-mode .hand {
+    background: #fff;
+}
+
+body.rose-mode .hour-hand,
+body.rose-mode .minute-hand {
+    background: #f5576c;
+}
+
+body.mint-mode .hour-hand,
+body.mint-mode .minute-hand {
+    background: #00a8cc;
+}
+
+body.peach-mode .hour-hand,
+body.peach-mode .minute-hand {
+    background: #fa709a;
+}
+
+body.ocean-mode .hour-hand,
+body.ocean-mode .minute-hand {
+    background: #20b2aa;
+}
+
+body.sunset-mode .hour-hand,
+body.sunset-mode .minute-hand {
+    background: #ff6b6b;
+}
+
+body.purple-mode .hour-hand,
+body.purple-mode .minute-hand {
+    background: #a855f7;
+}
+
+body.forest-mode .hour-hand,
+body.forest-mode .minute-hand {
+    background: #10b981;
+}
+
+body.lavender-mode .hour-hand,
+body.lavender-mode .minute-hand {
+    background: #c084fc;
+}
+
+.hour-hand {
+    width: 8px;
+    height: 60px;
+    margin-left: -4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.minute-hand {
+    width: 6px;
+    height: 85px;
+    margin-left: -3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.second-hand {
+    width: 3px;
+    height: 95px;
+    margin-left: -1.5px;
+    background: #e74c3c;
+    box-shadow: 0 2px 10px rgba(231, 76, 60, 0.5);
+}
+
+.clock-numbers {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.clock-number {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+body.dark-mode .clock-number {
+    color: #fff;
+}
+
+body.rose-mode .clock-number {
+    color: #f5576c;
+}
+
+body.mint-mode .clock-number {
+    color: #00a8cc;
+}
+
+body.peach-mode .clock-number {
+    color: #fa709a;
+}
+
+body.ocean-mode .clock-number {
+    color: #20b2aa;
+}
+
+body.sunset-mode .clock-number {
+    color: #ff6b6b;
+}
+
+body.purple-mode .clock-number {
+    color: #a855f7;
+}
+
+body.forest-mode .clock-number {
+    color: #10b981;
+}
+
+body.lavender-mode .clock-number {
+    color: #c084fc;
+}
+
+.clock-marks {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.mark {
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background: #666;
+    left: 50%;
+    top: 5px;
+    margin-left: -1px;
+    transform-origin: center;
+}
+
+body.dark-mode .mark {
+    background: #999;
+}
+
+body.rose-mode .mark {
+    background: #f5576c;
+}
+
+body.mint-mode .mark {
+    background: #00a8cc;
+}
+
+body.peach-mode .mark {
+    background: #fa709a;
+}
+
+body.ocean-mode .mark {
+    background: #20b2aa;
+}
+
+body.sunset-mode .mark {
+    background: #ff6b6b;
+}
+
+body.purple-mode .mark {
+    background: #a855f7;
+}
+
+body.forest-mode .mark {
+    background: #10b981;
+}
+
+body.lavender-mode .mark {
+    background: #c084fc;
+}
+
+.digital-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+}
+
+.digital-clock {
+    font-size: 3.5em;
+    font-weight: bold;
+    text-align: center;
+    color: #333;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: digitalPulse 1s ease-in-out infinite;
+}
+
+@keyframes digitalPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+body.dark-mode .digital-clock {
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+body.rose-mode .digital-clock {
+    color: #f5576c;
+}
+
+body.mint-mode .digital-clock {
+    color: #00a8cc;
+}
+
+body.peach-mode .digital-clock {
+    color: #fa709a;
+}
+
+body.ocean-mode .digital-clock {
+    color: #20b2aa;
+}
+
+body.sunset-mode .digital-clock {
+    color: #ff6b6b;
+}
+
+body.purple-mode .digital-clock {
+    color: #a855f7;
+}
+
+body.forest-mode .digital-clock {
+    color: #10b981;
+}
+
+body.lavender-mode .digital-clock {
+    color: #c084fc;
+}
+
+.digital-date {
+    font-size: 1.3em;
+    text-align: center;
+    color: #666;
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+body.dark-mode .digital-date {
+    color: #ccc;
+}
+
+.controls-box {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+    font-size: 1em;
+}
+
+body.dark-mode label {
+    color: #fff;
+}
+
+body.rose-mode label {
+    color: #f5576c;
+}
+
+body.mint-mode label {
+    color: #00a8cc;
+}
+
+body.peach-mode label {
+    color: #fa709a;
+}
+
+body.ocean-mode label {
+    color: #20b2aa;
+}
+
+body.sunset-mode label {
+    color: #ff6b6b;
+}
+
+body.purple-mode label {
+    color: #a855f7;
+}
+
+body.forest-mode label {
+    color: #10b981;
+}
+
+body.lavender-mode label {
+    color: #c084fc;
+}
+
+select {
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 1em;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+select:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+body.dark-mode select {
+    background: #2a2a3e;
+    color: #fff;
+    border-color: #555;
+}
+
+body.dark-mode select:hover {
+    border-color: #667eea;
+}
+
+body.rose-mode select:hover {
+    border-color: #f5576c;
+}
+
+body.mint-mode select:hover {
+    border-color: #00a8cc;
+}
+
+body.peach-mode select:hover {
+    border-color: #fa709a;
+}
+
+body.ocean-mode select:hover {
+    border-color: #20b2aa;
+}
+
+body.sunset-mode select:hover {
+    border-color: #ff6b6b;
+}
+
+body.purple-mode select:hover {
+    border-color: #a855f7;
+}
+
+body.forest-mode select:hover {
+    border-color: #10b981;
+}
+
+body.lavender-mode select:hover {
+    border-color: #c084fc;
+}
+
+.theme-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.theme-btn {
+    padding: 14px;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.theme-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.theme-btn.active {
+    border-color: white;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.theme-btn.light {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.theme-btn.dark {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 100%);
+}
+
+.theme-btn.rose {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.theme-btn.mint {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.theme-btn.peach {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.theme-btn.ocean {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.theme-btn.sunset {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+}
+
+.theme-btn.purple {
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+}
+
+.theme-btn.forest {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+.theme-btn.lavender {
+    background: linear-gradient(135deg, #c084fc 0%, #e0c3fc 100%);
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+
+    .analog-clock {
+        width: 220px;
+        height: 220px;
+    }
+
+    .digital-clock {
+        font-size: 2.5em;
+    }
+
+    .box {
+        padding: 25px;
+    }
+}
